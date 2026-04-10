@@ -38,3 +38,15 @@ This page provides a detailed, sequential walkthrough of how the **Superstore Sa
        MIN('Sample - Superstore'[Order Date]),
        MAX('Sample - Superstore'[Order Date])
    )
+
+## Step 2: Added the following calculated columns to the Calendar table:daxOrder Year       = YEAR(Calendar[Date])
+Order Month      = FORMAT(Calendar[Date], "MMM")
+Order Month-Year = FORMAT(Calendar[Date], "MMM YYYY")
+Quarter          = "Q" & QUARTER(Calendar[Date])
+Marked the table as a Date Table:
+Go to Modeling → Mark as Date Table
+Set Date column as the Date column.
+
+
+Why a separate Calendar table?
+It enables proper time intelligence functions (YoY, MoM, running totals, etc.) and keeps the model clean and performant.
